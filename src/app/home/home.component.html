@@ -1,0 +1,99 @@
+<div class="carousel">
+  <div class="list">
+    <!-- Sarees Section -->
+    <div class="item">
+      <img src="saree.jpg" alt="Saree Collection">
+      <div class="introduce">
+        <div class="title">SAREES COLLECTION</div>
+        <div class="topic">Traditional & Designer Sarees</div>
+        <div class="des">
+          Explore our wide range of pure silk, cotton, celebrity, and designer sarees for every occasion.
+        </div>
+        <a (click)="gotosilk()" class="seeMore">SHOP SAREES &#8599;</a>
+      </div>
+    </div>
+
+    <!-- Mens Wear Section -->
+    <div class="item">
+      <img src="mens.jpg" alt="Mens Wear">
+      <div class="introduce">
+        <div class="title">MENS WEAR</div>
+        <div class="topic">Ethnic & Modern Styles</div>
+        <div class="des">
+          Shop the latest in men's ethnic and casual wear, including silk shirts, kurtas, and more.
+        </div>
+        <a (click)="gotocasuals()" class="seeMore">SHOP MENS WEAR &#8599;</a>
+      </div>
+      
+    </div>
+
+    <!-- Kids Section -->
+    <div class="item">
+      <img src="kids.jpg" alt="Kids Wear">
+      <div class="introduce">
+        <div class="title">KIDS COLLECTION</div>
+        <div class="topic">Trendy & Comfortable</div>
+        <div class="des">
+          Bright, fun, and comfortable ethnic and western wear for kids of all ages.
+        </div>
+        <a (click)="gotokids()" class="seeMore">SHOP KIDS WEAR &#8599;</a>
+      </div>
+    </div>
+  </div>
+  <div class="arrows">
+  <button id="prev">&lt;</button>
+  <div class="carousel-dots">
+    <span class="dot" [class.active]="currentIndex === 0" (click)="onDotClick(0)"></span>
+    <span class="dot" [class.active]="currentIndex === 1" (click)="onDotClick(1)"></span>
+    <span class="dot" [class.active]="currentIndex === 2" (click)="onDotClick(2)"></span>
+  </div>
+  <button id="next">&gt;</button>
+</div>
+</div>
+<!-- Add this button below the Our Experience section -->
+<div class="our-experience-section animated-experience">
+  <img src="exp.jpg" alt="Our Experience" class="experience-img" />
+  <div class="experience-content">
+    <h2>Our Experience</h2>
+    <p>
+      With over <b>25 years</b> in the textile and fashion industry, we bring you the finest collections of sarees, menswear, and kidswear. Our passion for quality, tradition, and style ensures every piece is handpicked and crafted to perfection.
+      <br><br>
+      Discover why thousands of families trust us for their special occasions and everyday elegance.
+    </p>
+    <a (click)="gotoabout()" class="btn about-btn" style="margin-top: 18px;">Learn More About Us</a>
+  </div>
+</div>
+<div>
+ <!-- Parallax Section: IAS New Collection Onboard -->
+<div class="parallax-section">
+  <div class="parallax-bg"></div>
+  <div class="parallax-content">
+    <h1>New Pearl God Collections Onboard</h1>
+  </div>
+</div>
+
+<div class="center-slider-container">
+  <button class="center-slider-btn left" (click)="slideCenter('left')">&#8592;</button>
+  <div class="center-slider">
+    <div
+      class="center-slider-image"
+      *ngFor="let img of centerImages; let i = index"
+      [ngClass]="{
+        'center': i === centerIndex,
+        'left': i === leftIndex,
+        'right': i === rightIndex,
+        'back': i !== centerIndex && i !== leftIndex && i !== rightIndex
+      }"
+    >
+      <img [src]="img.src" alt="New Collection Image" />
+      <button
+        class="slider-nav-btn"
+        *ngIf="i === centerIndex"
+        (click)="navigateToImage(i)"
+      >
+        View Details
+      </button>
+    </div>
+  </div>
+  <button class="center-slider-btn right" (click)="slideCenter('right')">&#8594;</button>
+</div>

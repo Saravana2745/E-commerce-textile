@@ -1,0 +1,322 @@
+@import url('https://fonts.cdnfonts.com/css/devil-breeze');
+@import url('https://fonts.cdnfonts.com/css/poppins');
+@import url('https://fonts.cdnfonts.com/css/bimbo');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #1B1B1B;
+  color: #eef8ce;
+  font-size: 14px;
+  background-image:
+    url(/bg.png),
+    repeating-linear-gradient(
+      to right, transparent 0 500px, #73814B33 500px 501px
+    );
+  background-size: 100%;
+}
+*::-webkit-scrollbar {
+  width: 0;
+}
+* {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  box-sizing: border-box;
+}
+#container3D {
+  position: fixed;
+  inset: 0;
+  z-index: 10; /* Make 3D model above flower/leaf images */
+  pointer-events: none;
+}
+.section,
+.about-banner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.content-fit {
+  width: min(1200px, 90vw);
+  margin: auto;
+  min-height: 100vh;
+  position: relative;
+  padding-block: 10em;
+}
+#banner .title {
+  color: #d1ff48;
+  font-size: 11em;
+  font-family: "devil breeze";
+  font-weight: bold;
+  position: relative;
+  text-align: center;
+}
+#banner .title::before {
+  content: attr(data-before);
+  position: absolute;
+  top: 0.5em;
+  inset: 0.66em 0 0 0;
+  z-index: -1;
+  color: #445022;
+}
+.decorate {
+  position: absolute;
+  z-index: 0 !important; /* Ensure images are behind 3D model */
+}
+.flower {
+  width: 50vw;
+  bottom: 0;
+  right: 0;
+}
+.leaf {
+  width: 30vw;
+  bottom: 0;
+  left: 0;
+}
+#intro .content-fit {
+  display: flex;
+  gap: 30%;
+  justify-content: space-between;
+  align-items: center;
+}
+.section .number {
+  font-family: "devil breeze";
+  font-size: 15em;
+  font-weight: bold;
+}
+.section .content-fit .title {
+  font-family: "devil breeze";
+  font-size: 5em;
+  font-weight: bold;
+}
+#description .content-fit {
+  padding-right: 30%;
+}
+#description .number {
+  font-size: 5em;
+}
+#description .title {
+  font-size: 7em;
+  font-weight: 500;
+}
+
+/* Responsive styles */
+@media screen and (max-width: 1023px){
+  #banner .title {
+    font-size: 5em;
+  }
+  #intro .content-fit {
+    flex-direction: column;
+    gap: 2em;
+  }
+}
+@media screen and (max-width: 767px){
+  #banner .title {
+    font-size: 3em;
+  }
+  #intro .content-fit {
+    flex-direction: column;
+    gap: 1em;
+  }
+  .section .number {
+    font-size: 5em;
+  }
+  .section .content-fit .title {
+    font-size: 2em;
+  }
+  #description .content-fit {
+    padding-right: 0;
+  }
+}
+/* Add to your about.component.css */
+.right-leaf {
+  right: 0;
+  left: auto;
+  bottom: 0;
+  width: 30vw;
+  position: absolute;
+}
+/* ...existing code... */
+
+/* Responsive styles */
+@media screen and (max-width: 1200px) {
+  .content-fit {
+    width: 98vw;
+    padding-block: 6em;
+  }
+  #banner .title {
+    font-size: 7em;
+  }
+  #description .title {
+    font-size: 4em;
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  #banner .title {
+    font-size: 5em;
+  }
+  #intro .content-fit {
+    flex-direction: column;
+    gap: 2em;
+  }
+  .flower, .leaf, .right-leaf {
+    width: 40vw;
+  }
+  #description .title {
+    font-size: 3em;
+  }
+  #description .number {
+    font-size: 3em;
+  }
+  .section .number {
+    font-size: 8em;
+  }
+  .section .content-fit .title {
+    font-size: 3em;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  #banner .title {
+    font-size: 2.2em;
+  }
+  #intro .content-fit {
+    flex-direction: column;
+    gap: 1em;
+    padding-block: 2em;
+  }
+  .section .number {
+    font-size: 3em;
+  }
+  .section .content-fit .title {
+    font-size: 1.3em;
+  }
+  #description .content-fit {
+    padding-right: 0;
+    padding-block: 2em;
+  }
+  #description .title {
+    font-size: 1.5em;
+  }
+  #description .number {
+    font-size: 2em;
+  }
+  .flower, .leaf, .right-leaf {
+    width: 60vw;
+    min-width: 120px;
+  }
+  .content-fit {
+    min-height: unset;
+    padding-block: 2em;
+  }
+}
+
+/* 3D Bee Responsive */
+#container3D {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw;
+  max-height: 100vh;
+}
+@media screen and (max-width: 1023px) {
+  #container3D {
+    width: 100vw !important;
+    height: 60vh !important;
+    max-height: 60vh;
+    top: 0;
+    left: 0;
+  }
+}
+@media screen and (max-width: 767px) {
+  #container3D {
+    width: 100vw !important;
+    height: 40vh !important;
+    max-height: 40vh;
+    top: 0;
+    left: 0;
+  }
+}
+
+/* Decorative images responsive */
+.flower {
+  width: 50vw;
+  min-width: 120px;
+  right: 0;
+  bottom: 0;
+  position: absolute;
+  z-index: 0;
+}
+.leaf, .right-leaf {
+  width: 30vw;
+  min-width: 80px;
+  bottom: 0;
+  position: absolute;
+  z-index: 0;
+}
+.leaf {
+  left: 0;
+}
+.right-leaf {
+  right: 0;
+  left: auto;
+}
+
+/* General tweaks for mobile */
+@media screen and (max-width: 500px) {
+  .content-fit {
+    padding-block: 1em;
+  }
+  #banner .title {
+    font-size: 1.2em;
+  }
+  .section .number,
+  #description .number {
+    font-size: 1.2em;
+  }
+  .section .content-fit .title,
+  #description .title {
+    font-size: 1em;
+  }
+  .flower, .leaf, .right-leaf {
+    width: 80vw;
+    min-width: 60px;
+  }
+  #container3D {
+    height: 28vh !important;
+    max-height: 28vh;
+  }
+}
+.bee-location-selector {
+  display: none;
+  margin: 1em 0;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .bee-location-selector {
+    display: block;
+  }
+}
+@media screen and (max-width: 767px) {
+  #container3D {
+    width: 100vw !important;
+    height: 40vh !important;
+    max-height: 40vh;
+    top: 0;
+    left: 0;
+  }
+}
+@media screen and (max-width: 500px) {
+  #container3D {
+    height: 28vh !important;
+    max-height: 28vh;
+  }
+}

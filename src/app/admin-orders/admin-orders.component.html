@@ -1,0 +1,50 @@
+<div class="admin-orders-container">
+  <h2 class="admin-orders-title">Orders</h2>
+  <button class="back-btn" (click)="goBack()">← Back</button>
+  <table class="admin-orders-table">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>User ID</th>
+        <th>User</th>
+        <th>Items</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of orders">
+        <td>{{ order._id }}</td>
+        <td>{{ order.userId?._id || order.userId || order.user?._id || 'N/A' }}</td>
+        <td>{{ order.userId?.name || order.userId?.email || order.user?.name || order.user?.email || 'N/A' }}</td>
+        <td>
+          <ul>
+            <li *ngFor="let item of order.items">
+              {{ item.productName || item.product?.name }} (x{{ item.quantity }})
+            </li>
+          </ul>
+        </td>
+        <td>₹{{ order.total }}</td>
+        <td>
+          <span class="admin-order-status">
+            {{ order.status === 'Dispatched' ? 'Dispatched' : 'Pending' }}
+          </span>
+        </td>
+        <td>
+          <div class="admin-order-actions">
+            <button *ngIf="order.status !== 'Dispatched' || order.status === 'Pending'" (click)="dispatchOrder(order)">Dispatch</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div *ngIf="outofStockProducts && outofStockProducts.length > 0" class="out-of-stock-alert">
+  <strong>Out of Stock:</strong>
+  <ul>
+    <li *ngFor="let product of outofStockProducts">
+      {{ product.name }} (ID: {{ product._id }}) - (category: {{ product.category }} - {{ product.subcategory }})
+    </li>
+  </ul>
+</div>

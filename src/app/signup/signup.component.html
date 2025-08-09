@@ -1,0 +1,107 @@
+<div class="signup-page-main">
+  <div class="monkey-bg">
+    <div class="monkey-face">
+      <div class="monkey-ear left" [class.wiggle]="nameFocus"></div>
+      <div class="monkey-ear right" [class.wiggle]="nameFocus"></div>
+      <div class="monkey-eye left"
+        [class.closed]="passwordFocus"
+        [class.sneak]="confirmPasswordFocus"
+        [class.wide]="emailFocus"
+        [class.happy]="phoneFocus"
+      ></div>
+      <div class="monkey-eye right"
+        [class.closed]="passwordFocus"
+        [class.sneak]="confirmPasswordFocus"
+        [class.wide]="emailFocus"
+        [class.happy]="phoneFocus"
+      ></div>
+      <div class="monkey-nose"></div>
+      <div class="monkey-mouth"
+        [class.smile]="nameFocus"
+        [class.bigsmile]="phoneFocus"
+      ></div>
+      <div class="monkey-hand left" [class.cover]="passwordFocus"></div>
+      <div class="monkey-hand right" [class.cover]="passwordFocus"></div>
+      <div class="monkey-arm left"></div>
+      <div class="monkey-arm right"></div>
+    </div>
+  </div>
+  <div class="auth-container">
+    <h2>Sign Up</h2>
+    <form (ngSubmit)="signup()">
+      <input
+        [(ngModel)]="username"
+        name="username"
+        placeholder="User Name"
+        required
+        (focus)="nameFocus = true"
+        (blur)="nameFocus = false"
+      />
+      <input
+        [(ngModel)]="phone"
+        name="phone"
+        placeholder="Phone Number"
+        required
+        (focus)="phoneFocus = true"
+        (blur)="phoneFocus = false"
+      />
+      <input
+        [(ngModel)]="email"
+        name="email"
+        placeholder="Email"
+        required
+        (focus)="emailFocus = true"
+        (blur)="emailFocus = false"
+      />
+
+      <div style="position: relative;">
+        <input
+          [(ngModel)]="password"
+          name="password"
+          [type]="showPassword ? 'text' : 'password'"
+          placeholder="Password"
+          required
+          style="width: 100%;"
+          (focus)="passwordFocus = true; confirmPasswordFocus = false"
+          (blur)="passwordFocus = false"
+        />
+        <button
+          type="button"
+          (click)="showPassword = !showPassword"
+          style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;"
+          tabindex="-1"
+        >
+          <span class="eye-anim" [class.open]="showPassword" [class.closed]="!showPassword"></span>
+        </button>
+      </div>
+
+      <div style="position: relative;">
+        <input
+          [(ngModel)]="confirmPassword"
+          name="confirmPassword"
+          [type]="showConfirmPassword ? 'text' : 'password'"
+          placeholder="Confirm Password"
+          required
+          style="width: 100%;"
+          (focus)="onConfirmPasswordFocus()"
+          (blur)="confirmPasswordFocus = false; passwordFocus = false"
+        />
+        <button
+          type="button"
+          (click)="showConfirmPassword = !showConfirmPassword"
+          style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;"
+          tabindex="-1"
+        >
+          <span class="eye-anim" [class.open]="showConfirmPassword" [class.closed]="!showConfirmPassword"></span>
+        </button>
+      </div>
+
+      <button type="submit">Sign Up</button>
+    </form>
+    <div class="auth-links">
+      <a (click)="goToLogin()">Already have an account? Login</a>
+    </div>
+    <div *ngIf="message" class="success">{{ message }}</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+  </div>
+</div>

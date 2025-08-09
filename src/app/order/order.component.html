@@ -1,0 +1,118 @@
+<div class="order-container">
+  <h2>Place Your Order</h2>
+
+  <!-- Cart Items Summary -->
+  <div *ngIf="cartItems && cartItems.length > 0">
+    <h3>Items in Cart</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Size</th>
+          <th>Colour</th>
+          <th>Qty</th>
+          <th>Base Price</th>
+          <th>Discount</th>
+          <th>Final Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of cartItems">
+          <td>{{ item.product.name }}</td>
+          <td>{{ item.size }}</td>
+          <td>
+      <ng-container *ngIf="item.colour && item.colour !== 'N/A'; else blankColour">
+        <span class="colour-dot" [style.background]="getColourHex(item.colour, item.product)"></span>
+        {{ item.colour }}
+      </ng-container>
+      <ng-template #blankColour>
+        <span class="colour-na">N/A</span>
+      </ng-template>
+    </td>
+          <td>{{ item.quantity }}</td>
+          <td>₹{{ item.basePrice }}</td>
+          <td>{{ item.discount }}%</td>
+          <td>₹{{ item.finalPrice | number:'1.2-2' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- GST and Total -->
+  <div class="order-summary">
+    <p>Subtotal: ₹{{ subtotal | number:'1.2-2' }}</p>
+    <p>GST (5%): ₹{{ gst | number:'1.2-2' }}</p>
+    <p><strong>Total: ₹{{ total | number:'1.2-2' }}</strong></p>
+  </div>
+
+  <!-- User Details -->
+ <div class="user-details">
+  <h3>Your Details</h3>
+  <form *ngIf="editUserMode" (ngSubmit)="saveUserProfile()" #userForm="ngForm">
+    <label>Name:</label>
+    <input type="text" [(ngModel)]="user.name" name="name" required />
+    <label>Address:</label>
+    <textarea [(ngModel)]="user.address" name="address" required></textarea>
+    <label>Phone:</label>
+    <input type="text" [(ngModel)]="user.phone" name="phone" required />
+    <button type="submit">Save</button>
+    <button type="button" (click)="editUserMode = false">Cancel</button>
+  </form>
+  <div *ngIf="!editUserMode">
+    <p><strong>Name:</strong> {{ user.name }}</p>
+    <p><strong>Address:</strong> {{ user.address }}</p>
+    <p><strong>Phone:</strong> {{ user.phone }}</p>
+    <button type="button" (click)="enableEditUser()">Edit Details</button>
+  </div>
+</div>
+
+  <!-- Payment Method -->
+  <div class="payment-method">
+  <h3>Payment Method</h3>
+  <label>
+    <input type="radio" [(ngModel)]="paymentMethod" value="cod" name="payment" /> Cash on Delivery
+  </label>
+  <label>
+    <input type="radio" [(ngModel)]="paymentMethod" value="stripe" name="payment" /> Pay with Stripe
+  </label>
+</div>
+  <div style="display: flex; gap: 12px; margin-bottom: 18px;">
+    <button type="button" class="back-btn" (click)="goBack()">← Back</button>
+    <button type="button" class="cancel-btn" (click)="cancelOrder()">Cancel Order</button>
+  </div>
+
+  <button class="place-order-btn" (click)="placeOrder()">Place Order</button>
+</div>
+<!-- Order Confirmation Modal -->
+<div class="modal-backdrop" *ngIf="showConfirmModal"></div>
+<div class="order-confirm-modal" *ngIf="showConfirmModal">
+  <h3>Confirm Your Order</h3>
+  <div>
+    <strong>Name:</strong> {{ user.name }}<br>
+    <strong>Address:</strong> {{ user.address }}<br>
+    <strong>Phone:</strong> {{ user.phone }}<br>
+    <strong>Payment:</strong> {{ paymentMethod | titlecase }}<br>
+    <strong>Total:</strong> ₹{{ total | number:'1.2-2' }}
+  </div>
+  <h4>Items:</h4>
+  <ul>
+    <li *ngFor="let item of cartItems">
+      {{ item.product.name }} | Size: {{ item.size }} | Colour: {{ item.colour }} | Qty: {{ item.quantity }} | ₹{{ item.finalPrice }}
+    </li>
+  </ul>
+  <div style="margin-top: 18px;">
+    <button class="confirm-btn" (click)="confirmOrder()">Confirm</button>
+    <button class="cancel-btn" (click)="showConfirmModal = false">Cancel</button>
+  </div>
+</div>
+<!-- Success Animation Modal -->
+<div class="modal-backdrop" *ngIf="showSuccessModal"></div>
+<div class="success-modal" *ngIf="showSuccessModal">
+  <div class="checkmark-animation">
+    <div class="checkmark-circle"></div>
+    <div class="checkmark-stem"></div>
+    <div class="checkmark-kick"></div>
+  </div>
+  <h2>Order Placed Successfully!</h2>
+  <p>Thank you for your purchase.</p>
+</div>

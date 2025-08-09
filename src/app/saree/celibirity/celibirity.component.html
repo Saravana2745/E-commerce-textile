@@ -1,0 +1,96 @@
+<h2 class="page-title" style="text-align: center; margin-top: 130px;color: #660375;">Celebrity Sarees Collection</h2>
+<div class="pure-silk-container">
+  <!-- Sidebar Filters -->
+<aside class="filter-sidebar">
+  <h3>Filters</h3>
+  <div class="filter-group">
+    <label>Price Range:</label>
+    <div class="range-slider-group">
+      <div class="range-slider-row">
+        <label class="range-label">Min</label>
+        <input
+          type="range"
+          min="0"
+          max="1000000"
+          [(ngModel)]="priceMin"
+          (change)="filterProducts()"
+        />
+      
+      </div>
+      <div class="range-slider-row">
+        <label class="range-label">Max</label>
+        <input
+          type="range"
+          min="0"
+          max="1000000"
+          [(ngModel)]="priceMax"
+          (change)="filterProducts()"
+        />
+      </div>
+      <span class="range-values">
+        Min: ₹{{ priceMin }} - Max: ₹{{ priceMax }}
+      </span>
+    </div>
+  </div>
+  <div class="filter-group">
+    <label for="colorSelect">Select Color:</label>
+    <select id="colorSelect" [(ngModel)]="selectedColor" (change)="filterProducts()">
+      <option value="">All Colors</option>
+      <option *ngFor="let color of availableColors" [value]="color.name">
+        {{ color.name }}
+      </option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label>Stock Status:</label>
+    <select [(ngModel)]="stockStatus" (change)="filterProducts()">
+      <option value="">All</option>
+      <option value="in">In Stock</option>
+      <option value="out">Out of Stock</option>
+    </select>
+    <button class="filter-btn reset-btn" type="button" (click)="resetFilters()" style="margin-top:8px;background:#eee;color:#660375;">
+    Reset Filters
+  </button>
+  </div>
+
+</aside>
+  
+   <!-- Product Grid -->
+  <div class="product-list">
+  <div 
+    class="product-tile"
+    *ngFor="let product of filteredProducts"
+    (click)="viewProduct(product)"
+    tabindex="0"
+    [class.out-of-stock]="product.stock === 0"
+  >
+    <img
+      *ngIf="product.photos && product.photos.length > 0"
+      [src]="'http://localhost:3000' + product.photos[0]"
+      alt="{{product.name}}"
+    />
+    <img
+      *ngIf="(!product.photos || product.photos.length === 0) && product.photo"
+      [src]="'http://localhost:3000' + product.photo"
+      alt="{{product.name}}"
+    />
+    <h3>{{ product.name }}</h3>
+    <span *ngIf="product.discount && product.discount > 0">
+      <span style="text-decoration: line-through; color: #888;">₹{{ product.price }}</span><br>
+      <span style="color: #d32f2f; font-weight: bold;">
+        ₹{{ (product.price - (product.price * product.discount / 100)) | number:'1.2-2' }}
+      </span>
+    </span>
+    <span *ngIf="!product.discount || product.discount == 0">
+      ₹{{ product.price }}
+    </span>
+    <span *ngIf="product.stock === 0" class="out-of-stock">
+      Out of Stock
+    </span>
+    <div *ngIf="product.colours?.length" class="product-colors" style="margin-bottom: 10px;">
+      <span *ngFor="let c of product.colours" [style.background]="c.hex">
+        {{c.name}}
+      </span>
+    </div>
+  </div>
+</div>

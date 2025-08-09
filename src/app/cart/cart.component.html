@@ -1,0 +1,110 @@
+<div class="cart-container" *ngIf="!loading">
+  <h2>Your Cart</h2>
+  <div *ngIf="cart.items.length === 0" class="empty-cart">
+    <p>Your cart is empty.</p>
+  </div>
+  <div *ngIf="cart.items.length > 0" style="display: flex; justify-content: flex-end; gap: 12px; margin-bottom: 12px;">
+    <button class="remove-all-btn" (click)="removeAll()">Remove All</button>
+    <button class="buy-now-btn" (click)="buyAll()">Buy All</button>
+  </div>
+  <div class="cart-table-responsive">
+  <table *ngIf="cart.items.length > 0">
+    <thead>
+  <tr>
+    <th>Product</th>
+    <th>Photo</th>
+    <th>Size</th>
+    <th>Colour</th>
+    <th>Price</th>
+    <th>Quantity<br><span style="font-weight:400;font-size:0.95em;">(in stock)</span></th>
+    <th>Subtotal</th>
+    <th>Action</th>
+  </tr>
+</thead>
+    <tbody>
+     <tr *ngFor="let item of cart.items; let i = index">
+  <td>{{ item.productId.name }}</td>
+
+  <td>
+  <img
+    *ngIf="item.productId.photos && item.productId.photos.length > 0"
+    [src]="'http://localhost:3000' + item.productId.photos[0]"
+    alt="{{ item.productId.name }}"
+    width="60"
+    height="60"
+    style="object-fit:cover; border-radius:8px;"
+  />
+  <img
+    *ngIf="(!item.productId.photos || item.productId.photos.length === 0) && item.productId.photo"
+    [src]="'http://localhost:3000' + item.productId.photo"
+    alt="{{ item.productId.name }}"
+    width="60"
+    height="60"
+    style="object-fit:cover; border-radius:8px;"
+  />
+</td>
+  
+  <!-- Size column -->
+  <td class="size-cell">
+    <ng-container *ngIf="item.size && item.size !== 'N/A'; else blankSize">
+      {{ item.size }}
+    </ng-container>
+    <ng-template #blankSize>
+      <span class="size-na">N/A</span>
+    </ng-template>
+  </td>
+  
+  <!-- Colour column -->
+  <td class="colour-cell">
+    <ng-container *ngIf="item.colour && item.colour !== 'N/A'; else blankColour">
+      <span class="colour-dot" [style.background]="getColourHex(item.colour, item.productId)"></span>
+      <span class="colour-label">{{ item.colour }}</span>
+    </ng-container>
+    <ng-template #blankColour>
+      <span class="colour-na">N/A</span>
+    </ng-template>
+  </td>
+  
+  <!-- Price column -->
+  <td>
+    <span *ngIf="item.productId.discount && item.productId.discount > 0">
+      <span style="text-decoration: line-through; color: #888;">
+        ₹{{ getBasePrice(item) }}
+      </span>
+      <span style="color: #d32f2f; font-weight: bold;">
+        ₹{{ getDiscountedPrice(item) | number:'1.2-2' }}
+      </span>
+    </span>
+    <span *ngIf="!item.productId.discount || item.productId.discount === 0">
+      ₹{{ getBasePrice(item) }}
+    </span>
+  </td>
+  
+  <!-- Quantity column -->
+  <td>
+    {{ item.quantity }} / {{ item.productId.stock }}
+  </td>
+  
+  <!-- Subtotal column -->
+  <td>
+    ₹{{ getDiscountedPrice(item) * item.quantity | number:'1.2-2' }}
+  </td>
+  
+  <!-- Action column -->
+  <td>
+  <div class="cart-action-buttons">
+    <button class="remove-btn" (click)="removeItem(i)">Remove</button>
+    <button class="buy-now-btn" (click)="buyNow(item)">Buy Now</button>
+  </div>
+</td>
+</tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td [attr.colspan]="cart.items[0]?.productId?.category !== 'sarees' ? 5 : 4" style="text-align:right; padding: -12px -16px;"><strong>Total:</strong></td>
+        <td><strong>₹{{ getTotal() }}</strong></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+</div>

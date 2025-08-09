@@ -1,0 +1,124 @@
+<div class="login-page-main">
+  <div class="auth-bg-panda">
+    <div class="panda-face">
+      <div class="panda-ear left" [class.wiggle]="emailFocus || forgetEmailFocus"></div>
+      <div class="panda-ear right" [class.wiggle]="emailFocus || forgetEmailFocus"></div>
+      <div class="panda-eye left">
+        <div class="panda-eye-ball" [class.closed]="passwordFocus || newPasswordFocus || confirmNewPasswordFocus"></div>
+      </div>
+      <div class="panda-eye right">
+        <div class="panda-eye-ball" [class.closed]="passwordFocus || newPasswordFocus || confirmNewPasswordFocus"></div>
+      </div>
+      <div class="panda-nose"></div>
+      <div class="panda-mouth" [class.smile]="forgotSuccess || emailFocus"></div>
+    </div>
+  </div>
+
+  <div class="auth-container">
+    <h2>Login</h2>
+    <form (ngSubmit)="login()" *ngIf="!forgotMode">
+      <input
+        [(ngModel)]="email"
+        name="email"
+        placeholder="Email"
+        required
+        (focus)="emailFocus = true; passwordFocus = false"
+        (blur)="emailFocus = false"
+      />
+
+      <div class="password-wrapper" style="position: relative;">
+        <input
+          [(ngModel)]="password"
+          name="password"
+          [type]="showPassword ? 'text' : 'password'"
+          placeholder="Password"
+          required
+          style="width: 100%;"
+          (focus)="passwordFocus = true; emailFocus = false"
+          (blur)="passwordFocus = false"
+        />
+        <button
+          type="button"
+          (click)="showPassword = !showPassword"
+          tabindex="-1"
+          style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;"
+        >
+          <span class="eye-anim" [class.open]="showPassword" [class.closed]="!showPassword"></span>
+        </button>
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <!-- Forgot Password Section -->
+    <div *ngIf="forgotMode" class="forgot-modal">
+      <div *ngIf="forgotStep === 1">
+        <h3>Forgot Password</h3>
+        <input
+          [(ngModel)]="forgotEmail"
+          name="forgotEmail"
+          placeholder="Enter your email"
+          required
+          (focus)="forgetEmailFocus = true"
+          (blur)="forgetEmailFocus = false"
+        />
+        <button (click)="checkForgotEmail()">Next</button>
+        <div class="error" *ngIf="forgotError">{{ forgotError }}</div>
+        <button type="button" (click)="forgotMode = false" style="margin-left: 10px;">Back to Login</button>
+      </div>
+      <div *ngIf="forgotStep === 2">
+        <h3>Set New Password</h3>
+        <div style="position: relative;">
+          <input
+            [(ngModel)]="newPassword"
+            name="newPassword"
+            [type]="showForgotPassword ? 'text' : 'password'"
+            placeholder="New password"
+            required
+            style="width: 100%;"
+            (focus)="newPasswordFocus = true"
+            (blur)="newPasswordFocus = false"
+          />
+          <button
+            type="button"
+            (click)="showForgotPassword = !showForgotPassword"
+            tabindex="-1"
+            style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;"
+          >
+            <span class="eye-anim" [class.open]="showForgotPassword" [class.closed]="!showForgotPassword"></span>
+          </button>
+        </div>
+        <div style="position: relative; margin-top: 8px;">
+          <input
+            [(ngModel)]="confirmNewPassword"
+            name="confirmNewPassword"
+            [type]="showforgotConfirmPassword ? 'text' : 'password'"
+            placeholder="Confirm new password"
+            required
+            style="width: 100%;"
+            (focus)="confirmNewPasswordFocus = true"
+            (blur)="confirmNewPasswordFocus = false"
+          />
+          <button
+            type="button"
+            (click)="showforgotConfirmPassword = !showforgotConfirmPassword"
+            tabindex="-1"
+            style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;"
+          >
+            <span class="eye-anim" [class.open]="showforgotConfirmPassword" [class.closed]="!showforgotConfirmPassword"></span>
+          </button>
+        </div>
+        <button (click)="updateForgotPassword()">Update Password</button>
+        <div class="error" *ngIf="forgotError">{{ forgotError }}</div>
+        <div class="success" *ngIf="forgotSuccess">{{ forgotSuccess }}</div>
+        <button type="button" (click)="forgotMode = false" style="margin-left: 10px;">Back to Login</button>
+      </div>
+    </div>
+
+    <div class="auth-links" *ngIf="!forgotMode">
+      <a (click)="goToSignup()">Don't have an account? Sign Up</a>
+      <a (click)="forgotPassword()">Forgot Password?</a>
+    </div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+  </div>
+</div>

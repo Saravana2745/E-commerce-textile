@@ -1,0 +1,263 @@
+<!-- Responsive Header -->
+<header [class.shrink]="navShrink">
+  <nav>
+    
+    <div class="nav-inner" style="display: flex; align-items: center; flex-wrap: wrap;">
+      <!-- Logo -->
+      <a routerLink="/" style="display: block; width: fit-content; align-items: left;">
+        <img src="img.png" alt="Logo" style="height: 90px; display: block; max-width: 40vw;" />
+      </a>
+      <div class="nav-search-container">
+  <input
+    type="text"
+    [(ngModel)]="searchQuery"
+    (input)="onSearchInput()"
+    (focus)="showSuggestions = true"
+    (blur)="hideSuggestions()"
+    placeholder="Search products..."
+    class="nav-search-input"
+    autocomplete="off"
+  />
+  <button class="nav-search-btn" (mousedown)="onSearchClick()">
+    <span style="font-size:1em;">🔍</span>
+  </button>
+ <ul
+  *ngIf="showSuggestions && FilterSuggestions.length > 0"
+  class="nav-search-suggestions row-suggestions"
+>
+  <li *ngFor="let suggestion of FilterSuggestions" (mousedown)="onSuggestionClick(suggestion)">
+    {{ suggestion.name }}
+  </li>
+</ul>
+</div>
+<!-- Right: Logo/Profile  -->
+      <div class="logo" >
+      <div class="profile-section" *ngIf="isLoggedIn()" style="margin-left: 50px; position: relative;">
+        <a (click)="onLogoClick(); $event.preventDefault()">
+          <span style="font-size: 2.5rem; color: #7b2ff2; cursor: pointer;">
+            <ng-container *ngIf="!profilePhotoUrl">
+              <span *ngIf="profile.gender === 'Male' || !profile.gender">👨</span>
+              <span *ngIf="profile.gender === 'Female'">👩</span>
+              <span *ngIf="profile.gender === 'Other'">🧑</span>
+            </ng-container>
+            <ng-container *ngIf="profilePhotoUrl">
+              <img [src]="profilePhotoUrl" alt="Profile Photo" style="width: 3.3rem; height: 3.3rem; border-radius: 50%; margin-top:15px" />
+            </ng-container>
+          </span>
+        </a>
+        <!-- Profile Popup UI -->
+        <div 
+          *ngIf="showName" 
+          class="user-name-popup animated-entry"
+          [ngClass]="{
+            'male': profile.gender === 'Male',
+            'female': profile.gender === 'Female',
+            'other': profile.gender === 'Other'
+          }"
+          (click)="$event.stopPropagation()"
+        >
+          <div class="profile-header">
+            <div class="profile-avatar"
+              [ngClass]="(profile.gender?.toLowerCase() || 'other') + (avatarSpin ? ' spin' : '')"
+              (click)="spinAvatar()"
+              (dblclick)="profilePhotoUrl && onAvatarClick($event)"
+              [style.cursor]="avatarZoomed ? 'default' : 'pointer'"
+              style="position: relative; overflow: visible;">
+              <span class="avatar-emoji-bg">
+                <span *ngIf="profile.gender === 'Male'">👨</span>
+                <span *ngIf="profile.gender === 'Female'">👩</span>
+                <span *ngIf="profile.gender === 'Other' || !profile.gender">🧑</span>
+              </span>
+              <ng-container *ngIf="!profilePhotoUrl">
+                <span style="opacity:0;">
+                  <span *ngIf="profile.gender === 'Male'">👨</span>
+                  <span *ngIf="profile.gender === 'Female'">👩</span>
+                  <span *ngIf="profile.gender === 'Other' || !profile.gender">🧑</span>
+                </span>
+              </ng-container>
+              <ng-container *ngIf="profilePhotoUrl">
+                <img [src]="profilePhotoUrl" alt="Profile Photo" draggable="false" />
+              </ng-container>
+            </div>
+            <!-- Zoomed Avatar Overlay -->
+            <div *ngIf="avatarZoomed" class="avatar-zoom-overlay" (click)="closeAvatarZoom($event)">
+              <div class="avatar-zoom-img-container" (click)="$event.stopPropagation()">
+                <button class="avatar-zoom-back-btn" (click)="closeAvatarZoom($event)">← Back</button>
+                <img [src]="profilePhotoUrl" alt="Profile Photo" class="avatar-zoom-img" *ngIf="profilePhotoUrl">
+                <span *ngIf="!profilePhotoUrl" class="avatar-zoom-emoji">
+                  <span *ngIf="profile.gender === 'Male'">👨</span>
+                  <span *ngIf="profile.gender === 'Female'">👩</span>
+                  <span *ngIf="profile.gender === 'Other' || !profile.gender">🧑</span>
+                </span>
+              </div>
+            </div>
+            <div class="profile-info">
+              <div class="profile-name">{{ profile.name || userName || 'User' }}</div>
+              <div class="profile-username">{{ '@' + userName }}</div>
+              <div class="profile-email">{{ profile.email }}</div>
+            </div>
+          </div>
+          <!-- Profile Form -->
+          <form *ngIf="editProfileMode" (ngSubmit)="saveProfile()" class="profile-form">
+            <div class="profile-form-row">
+              <label>Name</label>
+              <input [(ngModel)]="profile.name" name="name" />
+            </div>
+            <div class="profile-form-row">
+              <label>Phone</label>
+              <input [(ngModel)]="profile.phone" name="phone" />
+            </div>
+            <div class="profile-form-row">
+              <label>Age</label>
+              <input type="number" [(ngModel)]="profile.age" name="age" min="0" />
+            </div>
+            <div class="profile-form-row">
+              <label>Gender</label>
+              <select [(ngModel)]="profile.gender" name="gender">
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="profile-form-row">
+              <label>Photo</label>
+              <input type="file" (change)="onPhotoSelected($event)" accept="image/*" />
+              <img *ngIf="profilePhotoUrl" [src]="profilePhotoUrl" alt="Profile Photo" style="max-width: 80px; max-height: 80px; border-radius: 50%; margin-top: 8px;" />
+              <button
+                *ngIf="profilePhotoUrl"
+                type="button"
+                class="remove-photo-btn"
+                (click)="removeProfilePhoto()"
+              >
+                Remove Photo
+              </button>
+            </div>
+            <div class="profile-form-actions">
+              <button type="submit">Save</button>
+              <button type="button" (click)="editProfileMode = false">Cancel</button>
+            </div>
+          </form>
+          <!-- Profile Details (view mode) -->
+          <div *ngIf="!editProfileMode" class="profile-details">
+            <div class="profile-details-row-group">
+              <div class="profile-detail-row-group-top">
+                <div class="profile-detail-row">
+                  <span class="profile-detail-label">Phone:</span>
+                  <span>{{ profile.phone || '-' }}</span>
+                </div>
+                <div class="profile-detail-row">
+                  <span class="profile-detail-label">Gender:</span>
+                  <span>{{ profile.gender || '-' }}</span>
+                </div>
+              </div>
+              <div class="profile-detail-row">
+                <span class="profile-detail-label">Age:</span>
+                <span>{{ profile.age || '-' }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="profile-actions">
+            <button type="button" (click)="enableEditProfile()" style="scroll-margin-top: 120px;">Edit Profile</button>
+          </div>
+          <a routerLink="/order-history" class="order-history-link">Order History</a>
+          <div *ngIf="profileMessage" class="success">{{ profileMessage }}</div>
+          <div *ngIf="profileError" class="error">{{ profileError }}</div>
+        </div>
+      </div>
+      </div>
+      <!-- Hamburger for mobile -->
+      <button class="nav-toggle" (click)="toggleNav()" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <!-- Navigation Links -->
+      <ul [class.open]="navOpen">
+        <li routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><a routerLink="/">Home</a></li>
+        <li><a routerLink="/about" routerLinkActive="active">About us</a></li>
+          
+ <li class="dropdown">
+  
+    <a routerLink="/sarees" routerLinkActive="active" (click)="closeDropdowns()">
+      Sarees <span style="font-size:0.5rem; vertical-align:middle;">&#9660;</span>
+    </a>
+    <ul class="dropdown-menu">
+      <li><a routerLink="/sarees/silk" routerLinkActive="active" (click)="closeDropdowns()">Pure Silk</a></li>
+      <li><a routerLink="/sarees/cotton" routerLinkActive="active" (click)="closeDropdowns()">Cotton</a></li>
+      <li><a routerLink="/sarees/celibirity" routerLinkActive="active" (click)="closeDropdowns()">Celebrity Collections</a></li>
+      <li><a routerLink="/sarees/designer" routerLinkActive="active" (click)="closeDropdowns()">Designer Collections</a></li>
+    </ul>
+  </li>
+           <!-- Womens Dropdown -->
+  <li class="dropdown">
+    <a routerLink="/womens" routerLinkActive="active" (click)="closeDropdowns()">
+      Womens <span style="font-size:0.5rem; vertical-align:middle;">&#9660;</span>
+    </a>
+    <ul class="dropdown-menu">
+      <li><a routerLink="/womens/tops" routerLinkActive="active" (click)="closeDropdowns()">Top wear</a></li>
+      <li><a routerLink="/womens/bottoms" routerLinkActive="active" (click)="closeDropdowns()">Bottom wear</a></li>
+      <li><a routerLink="/womens/indian" routerLinkActive="active" (click)="closeDropdowns()">Indian wear</a></li>
+      <li><a routerLink="/womens/unstitched" routerLinkActive="active" (click)="closeDropdowns()">Unstitched</a></li>
+    </ul>
+  </li>
+          <li class="dropdown">
+    <a routerLink="/kids" routerLinkActive="active" (click)="closeDropdowns()">
+      Kids <span style="font-size:0.5rem; vertical-align:middle;">&#9660;</span>
+    </a>
+    <ul class="dropdown-menu">
+      <li><a routerLink="/kids/boys" routerLinkActive="active" (click)="closeDropdowns()">Boys</a></li>
+      <li><a routerLink="/kids/girls" routerLinkActive="active" (click)="closeDropdowns()">Girls</a></li>
+    </ul>
+  </li>
+          <li class="dropdown">
+    <a routerLink="/mens" routerLinkActive="active" (click)="closeDropdowns()">
+      Mens <span style="font-size:0.5rem; vertical-align:middle;">&#9660;</span>
+    </a>
+    <ul class="dropdown-menu">
+      <li><a routerLink="/mens/casuals" routerLinkActive="active" (click)="closeDropdowns()">Casuals</a></li>
+      <li><a routerLink="/mens/formals" routerLinkActive="active" (click)="closeDropdowns()">Formals</a></li>
+      <li><a routerLink="/mens/silkc" routerLinkActive="active" (click)="closeDropdowns()">Silk Collections</a></li>
+      <li><a routerLink="/mens/jeans" routerLinkActive="active" (click)="closeDropdowns()">Jeans</a></li>
+    </ul>
+  </li>
+          <li><a routerLink="/contact" routerLinkActive="active" (click)="closeDropdowns()">Contact us</a></li>
+        <li style="position:relative;">
+  <a routerLink="/cart" routerLinkActive="active" (click)="closeDropdowns()" class="cart-link">
+    <span *ngIf="cartcount > 0" class="cart-badge-top">{{ cartcount }}</span>
+    <span style="font-size:1.3em; margin-right:4px;">🛒</span>
+    Cart
+  </a>
+</li>
+          <li *ngIf="isAdmin()">
+  <a routerLink="/admin" routerLinkActive="active" >Admin Page</a>
+</li>
+<li *ngIf="isAdmin()">
+  <a (click)="logout()">Admin Logout</a>
+</li>
+<li *ngIf="!isLoggedIn() && !isAdmin()">
+  <a routerLink="/login" routerLinkActive="active">Login</a>
+</li>
+<li *ngIf="isLoggedIn() && !isAdmin()">
+  <a (click)="logout()">Logout</a>
+</li>
+        </ul>
+      </div>
+      
+
+  </nav>
+</header>
+<router-outlet></router-outlet>
+<app-footer [ngClass]="{'footer-has-filter': hasFilterSidebar}"></app-footer>
+
+<!-- Animated Bubbles Visuals -->
+<div class="animated-bubbles">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>

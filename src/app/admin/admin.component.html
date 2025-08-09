@@ -1,0 +1,147 @@
+<div class="admin-header">
+  <a (click)="viewOrders()" class="admin-nav-btn">View Orders</a>
+</div>
+<div *ngIf="notificationVisible" class="admin-notification">
+  {{ notificationText }}
+</div>
+<h2>Add New Product</h2>
+<form (ngSubmit)="onSubmit()" #productForm="ngForm" enctype="multipart/form-data">
+  <div>
+    <label>Product Name:</label>
+    <input type="text" name="name" [(ngModel)]="product.name" required placeholder="Enter product name" />
+  </div>
+  <div>
+    <label>Price:</label>
+    <input type="number" name="price" [(ngModel)]="product.price" required placeholder="Enter price" />
+  </div>
+  <div>
+    <label>Category:</label>
+    <select name="category" [(ngModel)]="product.category" required>
+      <option value="">Select Category</option>
+      <option value="sarees">Sarees</option>
+      <option value="mens">Mens</option>
+      <option value="womens">Womens</option>
+      <option value="kids">Kids</option>
+      <!-- Add more categories as needed -->
+    </select>
+  </div>
+  <div>
+  <label>Subcategory:</label>
+  <select name="subcategory" [(ngModel)]="product.subcategory" [disabled]="!product.category">
+    <option value="">Select Subcategory</option>
+    <option *ngFor="let sub of getSubcategoriesForSelectedCategory()" [value]="sub">{{ sub }}</option>
+  </select>
+</div>
+  <div>
+    <label>Description:</label>
+    <textarea name="description" [(ngModel)]="product.description" rows="4" cols="50" placeholder="Product description"></textarea>
+  </div>
+  <div>
+    <label>Stock:</label>
+    <input type="number" name="stock" [(ngModel)]="product.stock" required placeholder="Stock quantity" />
+  </div>
+  <div>
+    <label>Discount (%):</label>
+    <input type="number" name="discount" [(ngModel)]="product.discount" required placeholder="Discount (0 for none)" />
+  </div>
+  <div>
+   <label>Product Images:</label>
+<input type="file" (change)="onPhotosChange($event)" multiple />
+  </div>
+  <div>
+  <label>Additional Photos:</label>
+  <div *ngFor="let file of additionalPhotos; let i = index" style="margin-bottom: 6px;">
+    <input type="file" (change)="onAdditionalPhotoChange($event, i)" />
+    <span *ngIf="file" style="margin-left:8px; color:#660375;">
+      {{ file.name }}
+    </span>
+    <button type="button" (click)="removeAdditionalPhoto(i)">Remove</button>
+  </div>
+  <button type="button" (click)="addAdditionalPhoto()">Add Additional Photo</button>
+</div>
+  <div>
+    <label>Colours:</label>
+    <div *ngFor="let c of product.colours; let i = index" style="margin-bottom: 6px;">
+      <input type="text" [(ngModel)]="product.colours[i].name" name="colourName{{i}}" placeholder="Colour name" />
+      <input type="color" [(ngModel)]="product.colours[i].hex" name="colourHex{{i}}" />
+      <button type="button" (click)="removeColour(i)">Remove</button>
+    </div>
+    <button type="button" (click)="addColour()">Add Colour</button>
+  </div>
+  <button type="submit" [disabled]="productForm.invalid">{{ editIndex === null ? 'Add Product' : 'Update Product' }}</button>
+</form>
+
+<hr />
+
+<h3>All Products</h3>
+<div style="margin-bottom: 20px; align-items: center; display: flex;">
+  <label for="categoryFilter">Filter by Category:</label>
+  <select id="categoryFilter" [(ngModel)]="selectedCategory" (change)="filterProducts()">
+    <option value="">All Categories</option>
+    <option *ngFor="let category of availableCategories" [value]="category">
+      {{ category }}
+    </option>
+  </select>
+
+  <label for="subcategoryFilter" style="margin-left: 10px;">Filter by Subcategory:</label>
+  <select id="subcategoryFilter" [(ngModel)]="selectedSubcategory" (change)="filterProducts()">
+  <option value="">All Subcategories</option>
+  <option *ngFor="let sub of getSubcategoriesForSelectedCategory()" [value]="sub">{{ sub }}</option>
+</select>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Category</th>
+      <th>Subcategory</th>
+      <th>Description</th>
+      <th>Colours</th>
+      <th>Photo</th>
+      <th>Stock</th>
+      <th>Discount</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of filteredProducts; let i = index">
+      <td>{{ p.name }}</td>
+      <td>{{ p.price }}</td>
+      <td>{{ p.category }}</td>
+      <td>{{ p.subcategory }}</td>
+      <td>{{ p.description }}</td>
+      <td>
+        <span *ngFor="let c of p.colours" [style.background]="c.hex" style="padding:2px 8px; border-radius:4px; margin-right:4px; color:#fff;">
+          {{c.name}}
+        </span>
+      </td>
+      <td>
+  <div *ngIf="p.photos && p.photos.length > 0">
+    <select (change)="onPhotoSelect($event, i)">
+  <option *ngFor="let img of p.photos" [value]="img">
+    {{ img.split('/').pop() }}
+  </option>
+</select>
+<img
+  *ngIf="selectedPhoto[i]"
+  [src]="'http://localhost:3000' + selectedPhoto[i]"
+  alt="Product"
+  width="60"
+  style="display:block; margin-top:4px;"
+/>
+  </div>
+  <div *ngIf="(!p.photos || p.photos.length === 0) && p.photo">
+    <img [src]="'http://localhost:3000' + p.photo" alt="Product" width="60" />
+  </div>
+</td>
+      <td>{{ p.stock }}</td>
+      <td>{{ p.discount }}</td>
+      <td>
+        <button (click)="editProduct(i)">Edit</button>
+        <button (click)="deleteProduct(i)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

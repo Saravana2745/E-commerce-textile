@@ -1,0 +1,348 @@
+.cart-container {
+  max-width: 950px;
+  margin: 90px auto 52px auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 16px rgba(102,3,117,0.09);
+  padding: 32px 24px 24px 24px;
+}
+
+h2 {
+  text-align: center;
+  color: #660375;
+  margin-bottom: 24px;
+}
+
+.empty-cart {
+  text-align: center;
+  color: #888;
+  font-size: 1.2rem;
+  
+}
+
+.remove-all-btn {
+  background: #d32f2f;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 12px;
+  float: right;
+  transition: background 0.18s, transform 0.12s;
+}
+.remove-all-btn:hover {
+  background: #b71c1c;
+  transform: translateY(-2px) scale(1.04);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px #0001;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 12px 10px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+  font-size: 1rem;
+  vertical-align: middle;
+}
+
+th {
+  background: #f3e6fa;
+  color: #660375;
+  font-weight: 700;
+}
+
+tr:hover {
+  background: #faf6ff;
+}
+
+td img {
+  border-radius: 6px;
+  border: 1px solid #eee;
+  background: #fafafa;
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  margin-top: 4px;
+}
+
+.qty-td {
+  min-width: 120px;
+}
+
+.qty-btn {
+  background: #ffd814;
+  border: none;
+  color: #222;
+  font-size: 1.1rem;
+  font-weight: bold;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  margin: 0 4px;
+  transition: background 0.18s, box-shadow 0.18s;
+  box-shadow: 0 2px 8px rgba(255,216,20,0.13);
+}
+.qty-btn:disabled {
+  background: #eee;
+  color: #aaa;
+  cursor: not-allowed;
+}
+.qty-value {
+  min-width: 24px;
+  display: inline-block;
+  text-align: center;
+  font-weight: 600;
+}
+
+.buy-now-btn {
+  background: #660375;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 14px;
+  margin-bottom: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.12s;
+}
+.buy-now-btn:hover {
+  background: #a4508b;
+  transform: translateY(-2px) scale(1.04);
+}
+
+.remove-btn {
+  background: #d32f2f;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 6px;
+  transition: background 0.18s, transform 0.12s;
+}
+.remove-btn:hover {
+  background: #b71c1c;
+  transform: translateY(-2px) scale(1.04);
+}
+
+tfoot td {
+  background: #faf6ff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #660375;
+  border-bottom: none;
+}
+
+@media (max-width: 700px) {
+  .cart-container {
+    max-width: 98vw;
+    padding: 10px;
+  }
+  th, td {
+    font-size: 0.95rem;
+    padding: 8px 4px;
+  }
+  td img {
+    width: 48px;
+    height: 48px;
+  }
+}
+/* Size column cell */
+.size-cell {
+  min-width: 70px;
+  text-align: center;
+  font-size: 1rem;
+  color: #333;
+}
+
+/* Style for N/A in size column */
+.size-na {
+  color: #888;
+  font-size: 0.98em;
+  font-style: italic;
+  letter-spacing: 0.5px;
+}
+.colour-cell {
+  text-align: center;
+  vertical-align: middle;
+  min-width: 90px;
+}
+.colour-dot {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  margin-right: 6px;
+  border: 1px solid #ccc;
+  vertical-align: middle;
+}
+.colour-label {
+  vertical-align: middle;
+  font-size: 1em;
+}
+.colour-na {
+  color: #888;
+  font-size: 0.95em;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+td > .remove-btn,
+td > .buy-now-btn {
+  margin-right: 8px;
+}
+
+td > .remove-btn:last-child,
+td > .buy-now-btn:last-child {
+  margin-right: 0;
+}
+
+
+.cart-action-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+/* Responsive table wrapper */
+.cart-table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Make table cells smaller and text wrap on small screens */
+@media (max-width: 700px) {
+  .cart-container h2 {
+    font-size: 1.1em;
+    margin-top: 16px;
+  }
+  .cart-table-responsive table,
+  .cart-table-responsive th,
+  .cart-table-responsive td {
+    font-size: 0.92em;
+    padding: 6px 4px;
+    min-width: 80px;
+    word-break: break-word;
+  }
+  .cart-table-responsive th,
+  .cart-table-responsive td {
+    white-space: normal;
+  }
+  .cart-table-responsive img {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  .cart-action-buttons {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+/* Make action buttons stack vertically on very small screens */
+@media (max-width: 480px) {
+  .cart-action-buttons {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cart-table-responsive th,
+  .cart-table-responsive td {
+    font-size: 0.85em;
+    padding: 4px 2px;
+  }
+}
+/* Make cart table scrollable on small screens */
+.cart-table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Stack table as blocks on very small screens */
+@media (max-width: 600px) {
+  .cart-table-responsive table,
+  .cart-table-responsive thead,
+  .cart-table-responsive tbody,
+  .cart-table-responsive th,
+  .cart-table-responsive td,
+  .cart-table-responsive tr {
+    display: block;
+    width: 100%;
+  }
+  .cart-table-responsive thead {
+    display: none;
+  }
+  .cart-table-responsive tr {
+    margin-bottom: 18px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #66037511;
+    background: #fff;
+    padding: 8px 0;
+  }
+  .cart-table-responsive td {
+    text-align: left;
+    padding: 8px 12px;
+    position: relative;
+    min-width: unset;
+    border: none;
+    border-bottom: 1px solid #eee;
+    font-size: 1em;
+  }
+  .cart-table-responsive td:before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #660375;
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.98em;
+  }
+  .cart-table-responsive td:last-child {
+    border-bottom: none;
+  }
+  .cart-action-buttons {
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .remove-all-btn {
+    float: none;
+    display: block;
+    width: 100%;
+    margin-bottom: 14px;
+  }
+}
+
+/* Make headings and buttons bigger on mobile */
+@media (max-width: 600px) {
+  .cart-container h2 {
+    font-size: 1.2em;
+    margin-top: 12px;
+  }
+  .buy-now-btn,
+  .remove-btn,
+  .remove-all-btn {
+    font-size: 1em;
+    padding: 10px 12px;
+  }
+  .qty-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 1em;
+  }
+}
+
+/* Ensure images scale well */
+.cart-table-responsive img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}

@@ -1,0 +1,36 @@
+<!-- Add this at the top of your container -->
+<button class="filter-toggle-btn" (click)="showFilter = true" *ngIf="!showFilter">☰ Filter</button>
+<div class="filter-overlay" *ngIf="showFilter" (click)="showFilter = false"></div>
+  <aside class="filter-sidebar" [ngClass]="{'mobile-open': showFilter}">
+  <h3>Filters</h3>
+  <div class="filter-group">
+    <label>Price Range:</label>
+    <div class="range-slider-group">
+  <div class="range-slider-row">
+    <label class="range-label">Min</label>
+    <input type="range" min="0" max="1000000" [value]="priceMin" (input)="onPriceMinChange($event)" />
+  </div>
+  <div class="range-slider-row">
+    <label class="range-label">Max</label>
+    <input type="range" min="0" max="1000000" [value]="priceMax" (input)="onPriceMaxChange($event)" />
+  </div>
+</div>
+    <div class="range-values">
+      <span>Min: ₹{{ priceMin }}</span> - <span>Max: ₹{{ priceMax }}</span>
+    </div>
+  </div>
+  <div class="filter-group">
+    <label for="colorSelect">Select Color:</label>
+    <select id="colorSelect" [value]="selectedColor" (change)="onColorChange($event)">
+  <option value="">All Colors</option>
+  <option *ngFor="let color of availableColors" [value]="color.name">{{ color.name }}</option>
+</select>
+  </div>
+  <select [value]="stockStatus" (change)="onStockStatusChange($event)">
+  <option value="">All</option>
+  <option value="in">In Stock</option>
+  <option value="out">Out of Stock</option>
+</select>
+ <button class="filter-btn" type="button" (click)="onFilter()">Filter</button>
+    <button *ngIf="showFilter" class="filter-btn" style="margin-top:8px;background:#eee;color:#660375;" (click)="showFilter = false">Close</button>
+</aside>

@@ -1,0 +1,43 @@
+<div class="order-history-container">
+  <h2>Your Order History</h2>
+  <div *ngIf="orders?.length === 0">
+    <p>No orders found.</p>
+  </div>
+  <div *ngFor="let order of orders" class="order-history-card">
+    <div>
+      <strong>Order ID:</strong> {{ order._id || order.id }}
+    </div>
+    <div>
+      <strong>Date:</strong> {{ order.createdAt | date:'medium' }}
+    </div>
+    <div>
+      <strong>Total:</strong> ₹{{ order.total }}
+    </div>
+    <div>
+      <strong>Payment:</strong> {{ order.paymentMethod | titlecase }}
+    </div>
+    <div>
+  <strong>Status:</strong>
+  <span [ngClass]="{
+    'status-pending': order.status === 'Placed' || order.status === 'Pending',
+    'status-dispatched': order.status === 'Dispatched'
+  }">
+    {{ order.status || 'Placed' }}
+  </span>
+</div>
+    <div>
+      <strong>Items:</strong>
+      <ul>
+ <li *ngFor="let item of order.items">
+  {{ item.productName || item.product?.name || 'Unnamed Product' }} 
+  <span *ngIf="item.colour">
+    | Colour: 
+    {{ item.colour }}
+  </span>
+  x{{ item.quantity }} - ₹{{ item.finalPrice }}
+</li>
+</ul>
+    </div>
+    <button (click)="downloadBill(order)">Download Bill (PDF)</button>
+  </div>
+</div>

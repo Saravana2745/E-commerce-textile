@@ -1,0 +1,73 @@
+<div class="product-details-container">
+<div *ngIf="product">
+  <h2>{{ product.name }}</h2>
+  <div class="product-images">
+    <img
+      class="main-image"
+      [src]="selectedImage"
+      alt="{{product.name}}"
+    />
+    <div class="thumbnails">
+      <img [src]="imgUrl" width="120" height="120" *ngFor="let img of productImages"
+        [src]="'http://localhost:3000' + img"
+        (click)="selectedImage = 'http://localhost:3000' + img"
+        [class.selected]="selectedImage === 'http://localhost:3000' + img"
+        alt="Product image"
+      />
+    </div>
+  </div>
+  <!-- Add after product name and purchase count -->
+  <div class="size-section" *ngIf="product.category?.toLowerCase() !== 'sarees'">
+  <label for="sizeSelect">Select Size:</label>
+  <select id="sizeSelect" [(ngModel)]="selectedsize">
+    <option *ngFor="let size of availablesizes" [value]="size">{{ size }}</option>
+  </select>
+</div>
+<!-- Show price based on selected size -->
+<p>
+  <span *ngIf="product.discount && product.discount > 0">
+    <span style="text-decoration: line-through; color: #888;">₹{{ getBasePrice() }}</span><br>
+    <span style="color: #d32f2f; font-weight: bold;">
+      ₹{{ getDiscountedPrice() | number:'1.2-2' }}
+    </span>
+  </span>
+  <span *ngIf="!product.discount || product.discount == 0">
+    ₹{{ getFinalPrice() | number:'1.2-2' }}
+  </span>
+</p>
+  <p>{{ product.description }}</p>
+  <p *ngIf="product.stock !== undefined">Stock: {{ product.stock }}</p>
+ <!-- Colour Selector -->
+      <div *ngIf="product.colours && product.colours.length > 0" class="colour-section">
+        <label for="colourSelect"><b>Select Colour:</b></label>
+        <select id="colourSelect" [(ngModel)]="selectedColour">
+          <option *ngFor="let colour of product.colours" [value]="colour.name">
+            {{ colour.name }}
+          </option>
+        </select>
+        <span *ngIf="selectedColour" class="colour-preview">
+          <span [style.background]="getColourHex(selectedColour)" class="colour-dot"></span>
+          {{ selectedColour }}
+        </span>
+      </div>
+ <div class="quantity-section">
+  <label for="quantity">Quantity:</label>
+  <button type="button" class="qty-btn" (click)="decrementQuantity()" [disabled]="purchaseQuantity <= 1">-</button>
+  <input
+    id="quantity"
+    type="number"
+    min="1"
+    [max]="product.stock"
+    [(ngModel)]="purchaseQuantity"
+    [disabled]="product.stock === 0"
+  />
+  <button type="button" class="qty-btn" (click)="incrementQuantity()" [disabled]="purchaseQuantity >= product.stock">+</button>
+  <span class="stock-info">/ {{ product.stock }} in stock</span>
+</div>
+  <div class="actions">
+    <button (click)="buyNow(product)">Buy Now</button>
+    <button (click)="addToCart()">Add to Cart</button>
+    <button class="back-btn" (click)="goBack()">&#8592; Back</button>
+  </div>
+</div>
+</div>

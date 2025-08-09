@@ -1,0 +1,71 @@
+<div class="contact-hero">
+  <h2 class="contact-title">Contact <span>Pear God Textiles</span></h2>
+  <p class="contact-subtitle">
+    We love to hear from you! Reach out for support, feedback, or just to say hello.
+  </p>
+</div>
+<div class="contact-container pear-contact">
+  <div class="pear-contact-row">
+    <!-- Left: Info & Map -->
+    <div class="pear-contact-details pear-contact-about-section">
+      <div class="pear-contact-info-list">
+        <div class="pear-contact-info-item">
+          <span class="contact-icon">&#9993;</span>
+          <div>
+            <div class="contact-info-label">Email</div>
+            <div class="contact-info-value">support&#64;peargod.com</div>
+          </div>
+        </div>
+        <div class="pear-contact-info-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-telephone-fill" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/>
+</svg>
+          <div>
+            <div class="contact-info-label">Phone</div>
+            <div class="contact-info-value">+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="pear-contact-info-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt-fill" viewBox="0 0 16 16">
+  <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/>
+</svg>
+          <div>
+            <div class="contact-info-label">Address</div>
+            <div class="contact-info-value">No 35, Raja Anamalai 2nd Street,<br>Chennai - 600080, India</div>
+          </div>
+        </div>
+      </div>
+      <div class="pear-contact-map">
+        <iframe
+          src="https://www.google.com/maps?q=no+35,raja+anamalai+2+nd+street,chennai-600080,India&output=embed"
+          width="100%" height="160" style="border:0; border-radius:10px;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+      <ul class="pear-contact-highlights">
+        <li>Quick responses to all your queries</li>
+        <li>Friendly, professional support</li>
+        <li>Visit us or contact by phone/email</li>
+      </ul>
+    </div>
+    <!-- Right: Contact Form -->
+    <div class="pear-contact-details pear-contact-form-section">
+      <form class="pear-contact-form" (ngSubmit)="onSubmit(contactForm)" #contactForm="ngForm" autocomplete="off">
+        <h3 class="pear-form-title">Send us a Message</h3>
+        <div class="form-group">
+          <input type="text" name="name" ngModel required placeholder="Your Name" class="contact-input" />
+        </div>
+        <div class="form-group">
+          <input type="email" name="email" ngModel required placeholder="Your Email" class="contact-input" />
+        </div>
+        <div class="form-group">
+          <textarea name="message" ngModel required placeholder="Your Message" class="contact-textarea"></textarea>
+        </div>
+        <button type="submit" class="contact-btn" [disabled]="!contactForm.valid">
+          Send Message
+        </button>
+        <div *ngIf="submitted" class="contact-success">
+          Thank you for contacting Pear God! We will get back to you soon.
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
